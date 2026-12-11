@@ -1,0 +1,783 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Layanan | Galeri Nasional Indonesia</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --gold: #bd8b16;
+    --brown: #704a31;
+    --brown-light: #91613e;
+    --text: #51483f;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    line-height: 1.7;
+
+    background:
+        linear-gradient(rgba(35,25,18,0.48), rgba(35,25,18,0.48)),
+        url("background-gni.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* NAVBAR */
+
+.navbar {
+    background: rgba(255,255,255,0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(189,139,22,0.5);
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-container {
+    max-width: 1450px;
+    margin: auto;
+    padding: 17px 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    color: var(--brown);
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.nav-menu a {
+    color: #302a25;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    color: var(--gold);
+}
+
+/* HERO - LEBIH PENDEK DAN TRANSPARAN */
+
+.hero {
+    min-height: 290px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    padding: 35px 20px;
+
+    background: rgba(245,239,226,0.48);
+}
+
+.hero-content {
+    max-width: 650px;
+    margin: auto;
+}
+
+.hero-label {
+    display: inline-block;
+    padding: 5px 15px;
+
+    border: 1px solid rgba(189,139,22,0.45);
+    border-radius: 30px;
+
+    background: rgba(255,255,255,0.45);
+    color: var(--brown);
+
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 13px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    line-height: 1.2;
+    color: var(--brown);
+    margin-bottom: 12px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    color: #665b51;
+    font-size: 13px;
+    max-width: 580px;
+    margin: auto;
+}
+
+/* CONTAINER */
+
+.container {
+    max-width: 1120px;
+    margin: auto;
+    padding: 0 25px;
+}
+
+.section {
+    padding: 48px 0;
+}
+
+/* KARTU UTAMA */
+
+.section-card {
+    background: rgba(255,255,255,0.68);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(255,255,255,0.55);
+    border-radius: 15px;
+    padding: 38px;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,0.14);
+}
+
+/* JUDUL */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 9px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--brown);
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    color: #665b51;
+    font-size: 13px;
+    max-width: 650px;
+    margin: auto;
+}
+
+/* GRID LAYANAN */
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.service-card {
+    background: rgba(255,255,255,0.68);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 12px;
+    padding: 24px;
+
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255,255,255,0.8);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.service-icon {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(189,139,22,0.13);
+    color: var(--gold);
+
+    border-radius: 10px;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    color: var(--brown);
+    margin-bottom: 8px;
+}
+
+.service-card p {
+    color: #665b51;
+    font-size: 13px;
+}
+
+/* INFORMASI PENGUNJUNG */
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 20px;
+}
+
+.info-card {
+    background: rgba(255,255,255,0.72);
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.info-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--brown);
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.info-card p {
+    color: #665b51;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.info-card strong {
+    color: var(--brown);
+}
+
+/* TABEL TIKET */
+
+.ticket-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.ticket-table th,
+.ticket-table td {
+    padding: 11px 8px;
+    text-align: left;
+    border-bottom: 1px solid rgba(112,74,49,0.15);
+}
+
+.ticket-table th {
+    color: var(--brown);
+    background: rgba(189,139,22,0.10);
+}
+
+.ticket-table td:last-child {
+    font-weight: 700;
+    color: var(--brown);
+}
+
+/* INFORMASI PENUTUPAN */
+
+.notice {
+    margin-top: 22px;
+    padding: 19px;
+
+    background: rgba(255,239,215,0.86);
+    border: 1px solid rgba(231,199,142,0.7);
+    border-radius: 11px;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+
+    color: #80552f;
+}
+
+.notice-icon {
+    font-size: 23px;
+}
+
+.notice h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.notice p {
+    font-size: 13px;
+}
+
+/* TOMBOL */
+
+.btn-primary {
+    display: inline-block;
+    background: var(--brown-light);
+    color: white;
+
+    padding: 11px 22px;
+    border-radius: 7px;
+
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background: var(--gold);
+    transform: translateY(-2px);
+}
+
+/* CTA */
+
+.cta {
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 14px;
+
+    padding: 38px 22px;
+    text-align: center;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,0.13);
+}
+
+.cta h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--brown);
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.cta p {
+    color: #665b51;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+/* FOOTER */
+
+footer {
+    background: rgba(40,30,23,0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    color: #eee5da;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-bottom: 15px;
+}
+
+.footer-links a {
+    color: #eee5da;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.footer-links a:hover {
+    color: #e9c46a;
+}
+
+.copyright {
+    color: #c5b9aa;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+    .nav-container {
+        justify-content: center;
+    }
+
+    .service-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .nav-container {
+        padding: 15px 18px;
+    }
+
+    .nav-menu {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .nav-menu a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 245px;
+        padding: 28px 18px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero p {
+        font-size: 12px;
+    }
+
+    .section {
+        padding: 35px 0;
+    }
+
+    .section-card {
+        padding: 25px 18px;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+    .service-grid,
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ticket-table {
+        font-size: 11px;
+    }
+
+    .ticket-table th,
+    .ticket-table td {
+        padding: 9px 5px;
+    }
+
+    .cta h2 {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+    <div class="nav-container">
+
+        <a href="index.html" class="logo">
+            GNI | <span>Galeri Nasional Indonesia</span>
+        </a>
+
+        <nav class="nav-menu">
+            <a href="index.html">Beranda</a>
+            <a href="koleksi.php">Katalog Koleksi</a>
+            <a href="index.html#pameran">Pameran</a>
+            <a href="layanan.html" class="active">Layanan</a>
+            <a href="profile.html">Tentang Kami</a>
+            <a href="login.php">Login Pengelola</a>
+        </nav>
+
+    </div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="hero-content">
+
+        <div class="hero-label">Layanan Publik</div>
+
+        <h1>
+            Layanan &<br>
+            <span>Fasilitas Galeri</span>
+        </h1>
+
+        <p>
+            Kami menyediakan berbagai layanan untuk mendukung
+            apresiasi seni, edukasi masyarakat, penelitian,
+            dan kegiatan kebudayaan.
+        </p>
+
+    </div>
+</section>
+
+<!-- LAYANAN UNGGULAN -->
+
+<section class="section">
+    <div class="container">
+
+        <div class="section-card">
+
+            <div class="section-heading">
+                <div class="eyebrow">FASILITAS & PELAYANAN</div>
+                <h2>Layanan Unggulan Kami</h2>
+                <p>
+                    Temukan berbagai layanan yang tersedia untuk
+                    mendukung kebutuhan kunjungan, edukasi,
+                    dan kegiatan seni.
+                </p>
+            </div>
+
+            <div class="service-grid">
+
+                <article class="service-card">
+                    <div class="service-icon">🎨</div>
+                    <h3>Pameran Seni</h3>
+                    <p>
+                        Informasi mengenai pameran seni rupa,
+                        karya seniman, serta perkembangan seni
+                        Indonesia dan internasional.
+                    </p>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">📚</div>
+                    <h3>Edukasi Seni</h3>
+                    <p>
+                        Sarana pembelajaran dan pengenalan seni
+                        untuk meningkatkan pengetahuan serta
+                        apresiasi masyarakat.
+                    </p>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">🔍</div>
+                    <h3>Informasi Koleksi</h3>
+                    <p>
+                        Akses informasi mengenai karya seni,
+                        seniman, nomor inventaris, kategori,
+                        dan deskripsi koleksi.
+                    </p>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">🏛️</div>
+                    <h3>Kunjungan Galeri</h3>
+                    <p>
+                        Informasi terkait kunjungan, jadwal
+                        operasional, dan ketentuan bagi
+                        pengunjung galeri.
+                    </p>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">📝</div>
+                    <h3>Informasi Penelitian</h3>
+                    <p>
+                        Informasi awal bagi peneliti yang ingin
+                        mengenal koleksi serta sumber informasi
+                        seni rupa.
+                    </p>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">🌐</div>
+                    <h3>Layanan Digital</h3>
+                    <p>
+                        Akses informasi galeri melalui website
+                        untuk membantu masyarakat mengenal
+                        koleksi secara daring.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- INFORMASI PENGUNJUNG -->
+
+<section class="section">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow" style="color:#f0d28b;">
+                INFORMASI PENGUNJUNG
+            </div>
+
+            <h2 style="color:white; text-shadow:0 2px 8px rgba(0,0,0,0.5);">
+                Informasi Sebelum Berkunjung
+            </h2>
+
+            <p style="color:white;">
+                Kenali jadwal kunjungan dan harga tiket
+                Galeri Nasional Indonesia.
+            </p>
+        </div>
+
+        <div class="info-grid">
+
+            <article class="info-card">
+                <h3>Jam Operasional Reguler</h3>
+
+                <p><strong>Weekdays (Selasa–Kamis)</strong></p>
+                <p>10.00–18.00 WIB</p>
+
+                <p><strong>Weekends (Jumat–Minggu)</strong></p>
+                <p>10.00–20.00 WIB</p>
+
+                <p><strong>Senin:</strong> Tutup</p>
+            </article>
+
+            <article class="info-card">
+                <h3>Harga Tiket Reguler</h3>
+
+                <table class="ticket-table">
+                    <thead>
+                        <tr>
+                            <th>Kategori</th>
+                            <th>Harga</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Pelajar / Mahasiswa</td>
+                            <td>Rp25.000</td>
+                        </tr>
+                        <tr>
+                            <td>Dewasa</td>
+                            <td>Rp50.000</td>
+                        </tr>
+                        <tr>
+                            <td>WNA</td>
+                            <td>Rp150.000</td>
+                        </tr>
+                        <tr>
+                            <td>WNA pemegang KITAS</td>
+                            <td>Rp50.000</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p style="margin-top:12px;">
+                    Tarif reguler yang dipublikasikan sama
+                    untuk weekdays dan weekends.
+                </p>
+            </article>
+
+        </div>
+
+        <div class="notice">
+            <div class="notice-icon">⚠️</div>
+
+            <div>
+                <h3>Informasi Penutupan Sementara</h3>
+
+                <p>
+                    Galeri Nasional Indonesia mengumumkan
+                    penutupan sementara untuk kunjungan publik
+                    mulai 12 Oktober 2026 dalam rangka revitalisasi.
+                    Jadwal pembukaan kembali perlu diperiksa
+                    melalui kanal resmi GNI sebelum berkunjung.
+                </p>
+            </div>
+        </div>
+
+        <div style="text-align:center; margin-top:22px;">
+            <a
+                href="https://gni.kemenbud.go.id/kunjungi-kami"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary"
+            >
+                Lihat Informasi Resmi GNI
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- AJAKAN -->
+
+<section class="section">
+    <div class="container">
+
+        <div class="cta">
+            <div class="eyebrow">JELAJAHI GALERI DIGITAL</div>
+
+            <h2>Temukan Kekayaan Seni Indonesia</h2>
+
+            <p>
+                Mulai perjalanan digital untuk mengenal
+                berbagai karya seni dan warisan budaya Indonesia.
+            </p>
+
+            <a href="koleksi.php" class="btn-primary">
+                Jelajahi Katalog Koleksi
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="footer-links">
+        <a href="index.html">Beranda</a>
+        <a href="koleksi.php">Katalog Koleksi</a>
+        <a href="profile.html">Tentang Kami</a>
+        <a href="layanan.html">Layanan</a>
+        <a href="login.php">Login Pengelola</a>
+    </div>
+
+    <p class="copyright">
+        &copy; 2026 Galeri Nasional Indonesia.
+        Seluruh hak cipta dilindungi.
+    </p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+
+/* EFEK TRANSPARAN UNTUK SELURUH KOTAK */
+.section-card,
+.info-card,
+.ticket-box,
+.hours-card,
+.cta {
+    background: rgba(255, 255, 255, 0.68);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+/* KOTAK CATATAN TIKET */
+.ticket-note {
+    background: rgba(242, 234, 223, 0.78);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* EFEK SAAT KURSOR DIARAHKAN */
+.info-card:hover,
+.ticket-box:hover {
+    background: rgba(255, 255, 255, 0.76);
+}
+
+/* NAVBAR */
+.navbar {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+}

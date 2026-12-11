@@ -1,0 +1,469 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendataan Koleksi | Galeri Nasional Indonesia</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            margin: 0;
+            background: #f4f4f6;
+            color: #292929;
+            font-family: Arial, sans-serif;
+        }
+
+        .site-header {
+            background: white;
+            border-bottom: 3px solid #bd9000;
+            padding: 20px 5%;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .brand {
+            color: #b88900;
+            font-size: 22px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: #80552f;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #292929;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #bd9000;
+        }
+
+        .form-page {
+            max-width: 850px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            color: #bd9000;
+            font-weight: bold;
+        }
+
+        .section-heading h1 {
+            color: #80552f;
+            font-size: 32px;
+            margin: 12px 0;
+        }
+
+        .section-heading p {
+            line-height: 1.6;
+        }
+
+        .required-mark {
+            color: #c03939;
+        }
+
+        .form-card {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-field label,
+        .form-field legend {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .form-field input:not([type="radio"]):not([type="checkbox"]),
+        .form-field select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        .form-field input:focus,
+        .form-field select:focus {
+            outline: 2px solid #d9b75b;
+        }
+
+        .form-field small {
+            display: block;
+            color: #777;
+            margin-top: 8px;
+            line-height: 1.5;
+        }
+
+        fieldset.form-field {
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            padding: 18px;
+            margin: 0;
+        }
+
+        .choice-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .choice {
+            display: flex !important;
+            align-items: center;
+            gap: 7px;
+            font-weight: normal !important;
+            margin: 0 !important;
+        }
+
+        .choice input {
+            accent-color: #90613e;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 28px;
+        }
+
+        .button {
+            padding: 13px 22px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .button-primary {
+            background: #90613e;
+            color: white;
+        }
+
+        .button-primary:hover {
+            background: #70482d;
+        }
+
+        .button-secondary {
+            background: #eee2d5;
+            color: #80552f;
+        }
+
+        .form-message {
+            margin-top: 18px;
+            padding: 12px;
+            border-radius: 6px;
+            line-height: 1.6;
+        }
+
+        .form-message:empty {
+            display: none;
+        }
+
+        .success {
+            background: #e1f4e5;
+            color: #26733b;
+        }
+
+        .error {
+            background: #fce4e4;
+            color: #a52a2a;
+        }
+
+        .notice {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 20px;
+        }
+
+        .site-footer {
+            background: #252525;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        @media (max-width: 650px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            .form-card {
+                padding: 22px;
+            }
+
+            .header-inner {
+                flex-direction: column;
+            }
+
+            .section-heading h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="brand" href="index.html">
+            GNI | Galeri Nasional Indonesia
+        </a>
+
+        <nav aria-label="Navigasi utama">
+            <a href="index.html">Beranda</a>
+            <a href="koleksi.php">Katalog Koleksi</a>
+            <a href="index.html#pameran">Pameran</a>
+            <a href="layanan.html">Layanan</a>
+            <a href="profile.html">Tentang Kami</a>
+            <a class="active" href="pendaftaran.html">Pendataan Koleksi</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container section form-page">
+
+    <div class="section-heading">
+        <p class="eyebrow">FORMULIR DIGITAL</p>
+
+        <h1>Pendataan Koleksi Galeri</h1>
+
+        <p>
+            Isi formulir berikut untuk latihan entri data dan validasi.
+            Tanda <span class="required-mark">*</span> menunjukkan kolom wajib diisi.
+        </p>
+    </div>
+
+    <form id="collectionForm" class="form-card" novalidate>
+
+        <div class="form-grid">
+
+            <div class="form-field full-width">
+                <label for="namaKoleksi">
+                    Nama Koleksi <span class="required-mark">*</span>
+                </label>
+
+                <input type="text" id="namaKoleksi"
+                    name="namaKoleksi"
+                    placeholder="Contoh: Pemandangan Alam"
+                    required minlength="2" maxlength="100">
+
+                <small>Masukkan nama atau judul koleksi (2–100 karakter).</small>
+            </div>
+
+            <div class="form-field">
+                <label for="emailPetugas">
+                    Email Petugas <span class="required-mark">*</span>
+                </label>
+
+                <input type="email" id="emailPetugas"
+                    name="emailPetugas"
+                    placeholder="nama@email.com"
+                    required>
+
+                <small>Gunakan format email yang benar.</small>
+            </div>
+
+            <div class="form-field">
+                <label for="tanggalPerolehan">
+                    Tanggal Perolehan <span class="required-mark">*</span>
+                </label>
+
+                <input type="date" id="tanggalPerolehan"
+                    name="tanggalPerolehan" required>
+
+                <small>Pilih tanggal perolehan koleksi.</small>
+            </div>
+
+            <fieldset class="form-field full-width">
+                <legend>
+                    Jenis Koleksi <span class="required-mark">*</span>
+                </legend>
+
+                <div class="choice-list">
+                    <label class="choice">
+                        <input type="radio" name="jenisKoleksi"
+                            value="Lukisan" required> Lukisan
+                    </label>
+
+                    <label class="choice">
+                        <input type="radio" name="jenisKoleksi"
+                            value="Patung"> Patung
+                    </label>
+
+                    <label class="choice">
+                        <input type="radio" name="jenisKoleksi"
+                            value="Fotografi"> Fotografi
+                    </label>
+
+                    <label class="choice">
+                        <input type="radio" name="jenisKoleksi"
+                            value="Karya Grafis"> Karya Grafis
+                    </label>
+                </div>
+            </fieldset>
+
+            <fieldset class="form-field full-width">
+                <legend>Informasi Tambahan</legend>
+
+                <div class="choice-list">
+                    <label class="choice">
+                        <input type="checkbox" name="informasiTambahan"
+                            value="Dokumentasi digital">
+                        Memiliki dokumentasi digital
+                    </label>
+
+                    <label class="choice">
+                        <input type="checkbox" name="informasiTambahan"
+                            value="Sudah diperiksa">
+                        Sudah diperiksa petugas
+                    </label>
+                </div>
+
+                <small>Pilihan boleh lebih dari satu atau dibiarkan kosong.</small>
+            </fieldset>
+
+            <div class="form-field">
+                <label for="tahunPerolehan">
+                    Tahun Perolehan <span class="required-mark">*</span>
+                </label>
+
+                <select id="tahunPerolehan"
+                    name="tahunPerolehan" required>
+                    <option value="">-- Pilih Tahun --</option>
+                    <option value="2026">2026</option>
+                    <option value="2025">2025</option>
+                    <option value="2024">2024</option>
+                    <option value="2023">2023</option>
+                    <option value="2022">2022</option>
+                    <option value="Sebelum 2022">Sebelum 2022</option>
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label for="catatan">Catatan Koleksi</label>
+
+                <input type="text" id="catatan"
+                    name="catatan"
+                    placeholder="Opsional">
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+            <button class="button button-primary" type="submit">
+                Periksa dan Kirim
+            </button>
+
+            <button class="button button-secondary" type="reset">
+                Reset Formulir
+            </button>
+        </div>
+
+        <p id="formMessage" class="form-message"
+            role="status" aria-live="polite"></p>
+
+        <p class="notice">
+            Catatan: Formulir ini melakukan validasi di browser
+            dan belum menyimpan data ke database.
+        </p>
+
+    </form>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p>Proyek GLAM — Galeri Nasional Indonesia</p>
+        <p>© 2026 Alya Kristi Nur | 250911702014</p>
+    </div>
+</footer>
+
+<script>
+    const form = document.getElementById('collectionForm');
+    const message = document.getElementById('formMessage');
+    const tanggalPerolehan = document.getElementById('tanggalPerolehan');
+
+    // Tanggal perolehan tidak boleh melebihi hari ini.
+    tanggalPerolehan.max = new Date().toISOString().split('T')[0];
+
+    form.addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        // Periksa seluruh kolom wajib dan format isian.
+        if (!form.checkValidity()) {
+            message.textContent =
+                'Data belum lengkap atau format belum benar. Silakan periksa kembali kolom yang wajib diisi (*).';
+
+            message.className = 'form-message error';
+
+            // Arahkan kursor ke kolom pertama yang belum valid.
+            const firstInvalid = form.querySelector(':invalid');
+
+            if (firstInvalid) {
+                firstInvalid.focus();
+            }
+
+            return;
+        }
+
+        message.textContent =
+            'Validasi berhasil! Semua kolom wajib dan format data sudah benar. Data ini belum disimpan ke database.';
+
+        message.className = 'form-message success';
+    });
+
+    // Pesan dihapus ketika pengguna memilih Reset Formulir.
+    form.addEventListener('reset', function() {
+        message.textContent = '';
+        message.className = 'form-message';
+    });
+</script>
+
+</body>
+</html>
